@@ -1,3 +1,47 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+/* ---- 霞鹜文楷子集（由 scripts/subset_fonts.py 生成，别手改字体文件） ----
+   400 = 霞鹜文楷 Regular（正文）
+   700 = 霞鹜文楷屏幕阅读版（加粗，比文楷自带 Bold 明显）
+   路径相对站点根目录的 CSS 文件，带子路径部署（/仓库名/）也能解析。 */
+@font-face {
+  font-family: "LXGW WenKai Subset";
+  src: url("static/fonts/lxgw-wenkai-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LXGW WenKai Subset";
+  src: url("static/fonts/lxgw-wenkai-screen.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 正文与界面统一走子集字体，后面由主题/系统栈兜底 */
+  --font-text-override: "LXGW WenKai Subset";
+  --font-interface-override: "LXGW WenKai Subset";
+  /* 加粗用同一族的 700 面，即屏幕阅读版 */
+  --font-family-strong: "LXGW WenKai Subset", "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+/* 主题会在 body 上重新定义 --bodyFont/--font-text-override，
+   所以必须在同层级再覆盖一次，否则正文仍走 Bookerly + 本机文楷。 */
+body {
+  --font-text-override: "LXGW WenKai Subset";
+  --font-text-theme: "LXGW WenKai Subset";
+  --bodyFont: "LXGW WenKai Subset", var(--font-default);
+  --font-family-strong: "LXGW WenKai Subset", "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-family: "LXGW WenKai Subset", var(--font-default);
+}
+
+/* 标题也跟随，避免回落到 Bookerly 后再落到系统字体 */
+h1, h2, h3, h4, h5, h6,
+.article-title, .page-title, .article-title a {
+  font-family: "LXGW WenKai Subset", var(--font-default);
+}

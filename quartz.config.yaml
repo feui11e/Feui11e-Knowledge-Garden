@@ -12,12 +12,13 @@ configuration:
     - private
     - templates
     - .obsidian
+    - drafts
   theme:
-    fontOrigin: googleFonts
+    fontOrigin: local
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header: LXGW WenKai Subset
+      body: LXGW WenKai Subset
       code: IBM Plex Mono
     colors:
       lightMode:
@@ -109,8 +110,9 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: true
     options:
-      theme: Minimal
+      theme: Blue Topaz
       mode: both
+      styleSettings: ./content/.obsidian/plugins/obsidian-style-settings/data.json
   - source: "@quartz-community/explicit-publish"
     enabled: false
   - source: "@quartz-community/unlisted-pages"
