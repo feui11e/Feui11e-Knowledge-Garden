@@ -17,8 +17,8 @@ configuration:
     fontOrigin: local
     cdnCaching: true
     typography:
-      header: LXGW WenKai Subset
-      body: LXGW WenKai Subset
+      header: FangSong
+      body: FangSong
       code: IBM Plex Mono
     colors:
       lightMode:
